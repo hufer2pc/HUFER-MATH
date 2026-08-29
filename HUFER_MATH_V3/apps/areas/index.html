@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUFER MATH — Áreas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#172033}
+header{background:linear-gradient(135deg,#173b72,#2868b2);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:4px 0;font-size:32px}.brand{font-weight:800;letter-spacing:2px}
+header p{margin:7px 0 0;opacity:.9}
+.container{max-width:1100px;margin:22px auto;padding:0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:0;border-radius:12px;padding:12px 16px;background:#fff;cursor:pointer;font-weight:700;box-shadow:0 2px 8px #00000012}
+.tab.active{background:#2868b2;color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:17px;padding:21px;box-shadow:0 4px 18px #00000010;margin-bottom:16px}
+.hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#fff,#edf5ff)}
+.hero h2{margin:8px 0}.hero-icon{font-size:80px}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.7px;background:#e7f0fc;color:#245d9e;padding:6px 9px;border-radius:999px}
+.figure-card{text-align:center}.big-icon{font-size:58px;height:70px}
+.figure-card h3{color:#245d9e}.formula{font-size:19px;font-weight:800;background:#eef5ff;padding:11px;border-radius:10px;text-align:center}
+label{display:block;font-weight:700;margin:11px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:9px;font-size:16px;background:#fff}
+button.primary,.secondary{margin-top:15px;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}
+button.primary{background:#2868b2;color:#fff}.secondary{background:#e9eef5;color:#172033}
+.result{margin-top:15px;padding:15px;border-radius:10px;background:#eef8ef;line-height:1.7}.bad{background:#fff0f0}
+.preview-card{text-align:center}#svgPreview svg{width:100%;max-width:420px;height:270px}#svgPreview rect,#svgPreview polygon,#svgPreview circle{fill:#dcecff;stroke:#2868b2;stroke-width:4}#svgPreview text{font-size:12px;fill:#667085}
+.practice-head{display:flex;justify-content:space-between;align-items:center}.practice-head h2{margin:8px 0}
+.score-box{background:#eef5ff;padding:12px;border-radius:10px}.progress{height:9px;background:#e4e9f0;border-radius:20px;margin:15px 0;overflow:hidden}.progress div{height:100%;background:#2868b2;width:0;transition:.3s}
+.question{font-size:20px;line-height:1.5;margin:20px 0}.options button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:1px solid #ccd5e2;background:#fff;border-radius:9px;cursor:pointer;font-size:16px}.options button:hover{background:#eef5ff}
+.feedback{margin-top:12px;min-height:24px;font-weight:700}.eval-config{display:grid;grid-template-columns:1fr 1fr;gap:15px}.eval-card{margin-top:18px;padding:16px;background:#f8fafc;border-radius:12px}
+.answer-line{margin:18px 0 25px;border-bottom:1px solid #999;padding-bottom:5px}.key{columns:2}.print-header{text-align:center}
+footer{text-align:center;padding:24px;color:#667085;font-size:13px}
+@media(max-width:720px){.two-col,.eval-config{grid-template-columns:1fr}.hero-icon{font-size:55px}.practice-head{align-items:flex-start;gap:10px;flex-direction:column}}
+@media print{header,.tabs,#docente,#printBtn{display:none!important}.panel{display:none!important}#docente{display:block!important}.card{box-shadow:none}.container{margin:0}.print-header{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">📐 HUFER MATH</div>
+  <h1>Áreas de Figuras Planas</h1>
+  <p>Aprende · Calcula · Practica · Evalúa</p>
+</header>
+
+<div class="container">
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('aprende',this)">📚 Aprende</button>
+    <button class="tab" onclick="showTab('calcula',this)">🧮 Calcula</button>
+    <button class="tab" onclick="showTab('practica',this)">🎯 Practica</button>
+    <button class="tab" onclick="showTab('evaluacion',this)">📝 Evaluación</button>
+    <button class="tab" onclick="showTab('docente',this)">👨‍🏫 Docente</button>
+  </nav>
+
+  <section id="aprende" class="panel active">
+    <div class="hero card">
+      <div><span class="badge">HUFER MATH • V2</span>
+      <h2>Domina las áreas paso a paso</h2>
+      <p>Selecciona una figura, observa su fórmula y luego comprueba tus resultados con la calculadora.</p></div>
+      <div class="hero-icon">📐</div>
+    </div>
+    <div id="figuras" class="grid"></div>
+  </section>
+
+  <section id="calcula" class="panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>🧮 Calculadora de áreas</h2>
+        <label>Figura</label>
+        <select id="figura" onchange="crearCampos()"></select>
+        <div id="campos"></div>
+        <button class="primary" onclick="calcular()">CALCULAR ÁREA</button>
+        <div id="resultado"></div>
+      </div>
+      <div class="card preview-card">
+        <h2>📐 Vista de la figura</h2>
+        <div id="svgPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practica" class="panel">
+    <div class="card">
+      <div class="practice-head">
+        <div><span class="badge">PRÁCTICA</span><h2>🎯 Reto de áreas</h2></div>
+        <div class="score-box">Puntaje <strong id="score">0</strong>/<strong id="total">0</strong></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <label>Nivel</label>
+      <select id="nivel" onchange="nuevaPregunta()">
+        <option value="basico">Básico</option>
+        <option value="medio" selected>Medio</option>
+        <option value="avanzado">Avanzado</option>
+      </select>
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback"></div>
+      <button class="primary" onclick="nuevaPregunta()">SIGUIENTE EJERCICIO</button>
+    </div>
+  </section>
+
+  <section id="evaluacion" class="panel">
+    <div class="card">
+      <span class="badge">EVALUACIÓN</span>
+      <h2>📝 Mini examen</h2>
+      <p>Genera una evaluación de 10 preguntas y obtén tu calificación.</p>
+      <div class="eval-config">
+        <div><label>Grado</label><select id="grado"><option>1.º Secundaria</option><option>2.º Secundaria</option><option>3.º Secundaria</option></select></div>
+        <div><label>Nivel</label><select id="evalNivel"><option value="basico">Básico</option><option value="medio" selected>Medio</option><option value="avanzado">Avanzado</option></select></div>
+      </div>
+      <button class="primary" onclick="iniciarEvaluacion()">INICIAR EVALUACIÓN</button>
+      <div id="evalArea"></div>
+    </div>
+  </section>
+
+  <section id="docente" class="panel">
+    <div class="grid">
+      <div class="card">
+        <span class="badge">MODO DOCENTE</span>
+        <h2>👨‍🏫 Generador rápido</h2>
+        <p>Configura una ficha para usar en clase.</p>
+        <label>Grado</label><select id="dGrado"><option>1.º Secundaria</option><option>2.º Secundaria</option><option>3.º Secundaria</option><option>4.º Secundaria</option><option>5.º Secundaria</option></select>
+        <label>Tema</label><select id="dTema"><option>Áreas</option><option>Perímetros y áreas</option><option>Figuras compuestas</option></select>
+        <label>Cantidad de preguntas</label><input id="dCantidad" type="number" min="5" max="30" value="10">
+        <button class="primary" onclick="generarFicha()">GENERAR FICHA</button>
+      </div>
+      <div class="card">
+        <h2>📋 Ficha generada</h2>
+        <div id="ficha"></div>
+        <button id="printBtn" class="secondary" onclick="window.print()" style="display:none">🖨️ IMPRIMIR / GUARDAR PDF</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>HUFER MATH • Mini-app educativa de Matemática</footer>
+
+<script>
+const figures = {
+  cuadrado:{name:"Cuadrado",icon:"⬜",formula:"A = l × l",desc:"Lado × lado.",fields:[["l","Lado"]]},
+  rectangulo:{name:"Rectángulo",icon:"▭",formula:"A = b × h",desc:"Base × altura.",fields:[["b","Base"],["h","Altura"]]},
+  triangulo:{name:"Triángulo",icon:"🔺",formula:"A = (b × h) ÷ 2",desc:"Base × altura ÷ 2.",fields:[["b","Base"],["h","Altura"]]},
+  paralelogramo:{name:"Paralelogramo",icon:"▱",formula:"A = b × h",desc:"Base × altura.",fields:[["b","Base"],["h","Altura"]]},
+  trapecio:{name:"Trapecio",icon:"⏢",formula:"A = ((B + b) × h) ÷ 2",desc:"Semisuma de bases × altura.",fields:[["B","Base mayor"],["b","Base menor"],["h","Altura"]]},
+  circulo:{name:"Círculo",icon:"⚪",formula:"A = πr²",desc:"π × radio².",fields:[["r","Radio"]]}
+};
+
+function showTab(id,btn){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); btn.classList.add('active');
+ if(id==='calcula') crearCampos();
+ if(id==='practica' && !current) nuevaPregunta();
+}
+function initFigures(){
+ const box=document.getElementById('figuras');
+ box.innerHTML=Object.entries(figures).map(([k,f])=>`
+ <div class="card figure-card"><div class="big-icon">${f.icon}</div><h3>${f.name}</h3>
+ <div class="formula">${f.formula}</div><p>${f.desc}</p></div>`).join('');
+ const sel=document.getElementById('figura');
+ sel.innerHTML=Object.entries(figures).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join('');
+ crearCampos();
+}
+function campo(id,nombre){return `<label>${nombre}</label><input id="${id}" type="number" min="0" step="any" placeholder="${nombre}">`}
+function crearCampos(){
+ const f=figures[document.getElementById('figura').value], c=document.getElementById('campos');
+ c.innerHTML=f.fields.map(x=>campo(x[0],x[1])).join('');
+ document.getElementById('resultado').innerHTML='';
+ actualizarPreview();
+}
+function n(id){return parseFloat(document.getElementById(id).value)}
+function calcular(){
+ const k=document.getElementById('figura').value, f=figures[k]; let a,proc='';
+ if(k==='cuadrado'){let l=n('l');a=l*l;proc=`${l} × ${l}`}
+ if(k==='rectangulo'||k==='paralelogramo'){let b=n('b'),h=n('h');a=b*h;proc=`${b} × ${h}`}
+ if(k==='triangulo'){let b=n('b'),h=n('h');a=b*h/2;proc=`(${b} × ${h}) ÷ 2`}
+ if(k==='trapecio'){let B=n('B'),b=n('b'),h=n('h');a=(B+b)*h/2;proc=`((${B} + ${b}) × ${h}) ÷ 2`}
+ if(k==='circulo'){let r=n('r');a=Math.PI*r*r;proc=`3.1416 × ${r}²`}
+ if(!isFinite(a)||a<0){document.getElementById('resultado').innerHTML='<div class="result bad">⚠️ Ingresa valores válidos.</div>';return}
+ document.getElementById('resultado').innerHTML=`<div class="result"><b>Procedimiento:</b><br>A = ${proc}<br><b>Respuesta: ${a.toFixed(2)} u²</b></div>`;
+}
+function actualizarPreview(){
+ const k=document.getElementById('figura').value;
+ const shapes={cuadrado:'<rect x="85" y="35" width="100" height="100"/>',rectangulo:'<rect x="55" y="45" width="170" height="85"/>',triangulo:'<polygon points="140,30 60,145 220,145"/>',paralelogramo:'<polygon points="80,45 220,45 185,140 45,140"/>',trapecio:'<polygon points="85,40 195,40 225,140 55,140"/>',circulo:'<circle cx="140" cy="90" r="65"/>'};
+ document.getElementById('svgPreview').innerHTML=`<svg viewBox="0 0 280 180" role="img">${shapes[k]}<text x="140" y="168" text-anchor="middle">Figura seleccionada</text></svg>`;
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+let current=null,score=0,total=0;
+function makeQ(level){
+ let type=level==='avanzado'?rand(0,4):level==='medio'?rand(0,2):rand(0,1);
+ if(type===0){let b=rand(4,18),h=rand(3,14),a=b*h;return [`Un rectángulo tiene base ${b} cm y altura ${h} cm. ¿Cuál es su área?`,a]}
+ if(type===1){let l=rand(3,15),a=l*l;return [`Un cuadrado tiene lado ${l} cm. ¿Cuál es su área?`,a]}
+ if(type===2){let b=rand(4,16),h=rand(4,14),a=b*h/2;return [`Un triángulo tiene base ${b} cm y altura ${h} cm. ¿Cuál es su área?`,a]}
+ if(type===3){let B=rand(10,20),b=rand(4,9),h=rand(4,12),a=(B+b)*h/2;return [`Un trapecio tiene bases ${B} cm y ${b} cm y altura ${h} cm. ¿Cuál es su área?`,a]}
+ let r=rand(2,9),a=Math.PI*r*r;return [`Un círculo tiene radio ${r} cm. Usa π = 3.1416. ¿Cuál es aproximadamente su área?`,Number(a.toFixed(2))];
+}
+function nuevaPregunta(){
+ const level=document.getElementById('nivel').value; const q=makeQ(level); current=q; total++;
+ document.getElementById('total').textContent=total; document.getElementById('score').textContent=score;
+ document.getElementById('progressBar').style.width=(total%10===0?100:(total%10)*10)+'%';
+ document.getElementById('question').textContent=q[0]; document.getElementById('feedback').textContent='';
+ let a=q[1], opts=[a,Number((a+rand(3,10)).toFixed(2)),Number(Math.max(1,a-rand(2,8)).toFixed(2)),Number((a*2).toFixed(2))];
+ opts=[...new Set(opts)].sort(()=>Math.random()-.5);
+ document.getElementById('options').innerHTML=opts.map(x=>`<button onclick="responder(${x})">${x} cm²</button>`).join('');
+}
+function responder(x){
+ if(!current)return;
+ const ok=Math.abs(x-current[1])<0.011;
+ document.getElementById('feedback').innerHTML=ok?'✅ ¡Excelente! Respuesta correcta.':'❌ No es correcto. La respuesta es <b>'+current[1]+' cm²</b>.';
+ if(ok)score++;
+ document.getElementById('score').textContent=score; current=null;
+}
+
+let evalState={items:[],i:0,correct:0};
+function iniciarEvaluacion(){
+ evalState={items:Array.from({length:10},()=>makeQ(document.getElementById('evalNivel').value)),i:0,correct:0};
+ mostrarEval();
+}
+function mostrarEval(){
+ const a=document.getElementById('evalArea');
+ if(evalState.i>=10){a.innerHTML=`<div class="result"><h3>🏆 Evaluación terminada</h3><p>Obtuviste <b>${evalState.correct}/10</b>.</p><p>Calificación: <b>${(evalState.correct*2).toFixed(0)}/20</b></p></div>`;return}
+ const q=evalState.items[evalState.i], ans=q[1];
+ let opts=[ans,ans+5,Math.max(1,ans-4),ans*2].map(x=>Number(x.toFixed(2))).sort(()=>Math.random()-.5);
+ a.innerHTML=`<div class="eval-card"><p><b>Pregunta ${evalState.i+1} de 10</b></p><div class="question">${q[0]}</div><div class="options">${opts.map(x=>`<button onclick="resEval(${x})">${x} cm²</button>`).join('')}</div></div>`;
+}
+function resEval(x){if(Math.abs(x-evalState.items[evalState.i][1])<0.011)evalState.correct++;evalState.i++;mostrarEval()}
+
+function generarFicha(){
+ const cant=Math.min(30,Math.max(5,parseInt(document.getElementById('dCantidad').value)||10));
+ const nivel='medio', items=Array.from({length:cant},()=>makeQ(nivel));
+ let out=`<div class="print-header"><h2>HUFER MATH — Ficha de Áreas</h2><p>Grado: ${document.getElementById('dGrado').value} • Tema: ${document.getElementById('dTema').value}</p></div><ol>`;
+ items.forEach(q=>out+=`<li>${q[0]}<div class="answer-line">Respuesta: __________________________</div></li>`);
+ out+='</ol><hr><h3>Clave de respuestas</h3><ol class="key">';
+ items.forEach(q=>out+=`<li>${q[1]} cm²</li>`); out+='</ol>';
+ document.getElementById('ficha').innerHTML=out; document.getElementById('printBtn').style.display='inline-block';
+}
+initFigures();
+</script>
+</body>
+</html>
